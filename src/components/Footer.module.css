@@ -1,0 +1,25 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  color: var(--color-muted);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer .logo {
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.accent {
+  color: var(--color-accent);
+}
