@@ -55,11 +55,12 @@ Cada integrante revisa **sus** componentes. «Antes» es lo que tenían (cópien
 
 | # | Criterio | Componente | Antes | Después (commit) |
 |---|---|---|---|---|
-| 1 | Nombres: PascalCase del negocio, no el nombre de la capa (`Frame23`) | | | |
-| 2 | Props: el nombre del dato o un objeto | | | |
-| 3 | Pureza: los datos llegan por props | | | |
-| 4 | Contenedores y listas: `children`; listas con `map` y `key` estable | | | |
-| 5 | Semántica: `header`, `main`, `section`, `article`, `button` | | | |
-| 6 | ARIA e imágenes: `alt`, nombre accesible, `id` con `useId`, botones repetidos con nombre propio, `aria-pressed` | | | |
-| 7 | Estado y efectos: en su dueño, reemplazado y no mutado; lo que se calcula no se guarda; efectos con dependencias y limpieza | | | |
-| 8 | Archivos: un componente por archivo, rutas con `./`, datos en `src/data/`, un `.module.css` por componente | | | |
+| 1 | Nombres: PascalCase del negocio, no el nombre de la capa (`Frame23`) | `Section`, `PlanCard`, `ProcessStep`, `ContactForm` | Capas de Figma `section#planes`, `div.plan`, `div.step`, `form` | Nombres del negocio en PascalCase, uno por archivo (commits `38df8b1`, `d004177`, `2f52971`, `f8738a7`) |
+| 2 | Props: el nombre del dato o un objeto | `PlanCard`, `ProcessStep`, `ContactForm`, `Section` | Textos escritos en cada capa de Figma | Reciben el objeto completo: `plan`, `step`, el array `services`; `Section` recibe `title`, `description` y `id` (`38df8b1`, `d004177`, `2f52971`, `f8738a7`) |
+| 3 | Pureza: los datos llegan por props | `PlanCard`, `ProcessStep` | Precios y pasos escritos a mano en el diseño | Los datos viven en `src/data/plans.js` y `src/data/steps.js` y llegan por props (`edeac7f`) |
+| 4 | Contenedores y listas: `children`; listas con `map` y `key` estable | `Section`, `PlanCard`, `ContactForm` | Cuatro secciones repetidas con el mismo encabezado | `Section` recibe `children`; `plan.features.map` con `key={feature}` y opciones del `select` con `key={item.id}` (`38df8b1`, `d004177`, `f8738a7`) |
+| 5 | Semántica: `header`, `main`, `section`, `article`, `button` | `Section`, `PlanCard`, `ProcessStep`, `ContactForm` | `div.plan`, `div.step` en Figma | `section` con `h2`; `PlanCard` y `ProcessStep` son `article` con `h3`; formulario con `form`, `label` y `button type="submit"` (`38df8b1`, `d004177`, `2f52971`, `f8738a7`) |
+| 6 | ARIA e imágenes: `alt`, nombre accesible, `id` con `useId`, botones repetidos con nombre propio, `aria-pressed` | `Section`, `PlanCard`, `ContactForm` | Tres enlaces con el mismo texto «Elegir plan» | `Section` une `h2` y `section` con `useId` + `aria-labelledby`; cada enlace del plan lleva `aria-label` con su nombre; cada `label` se asocia a su campo con `useId` + `htmlFor`; confirmación con `aria-live="polite"` (`38df8b1`, `d004177`, `f8738a7`) |
+| 7 | Estado y efectos: en su dueño, reemplazado y no mutado; lo que se calcula no se guarda; efectos con dependencias y limpieza | `ContactForm` | Campos sin estado en el diseño | Campos controlados con `useState` dentro de `ContactForm`, que es su dueño; se reemplazan con el setter; sin efectos (`f8738a7`) |
+| 8 | Archivos: un componente por archivo, rutas con `./`, datos en `src/data/`, un `.module.css` por componente | Los cuatro | — | Cada componente con su `.module.css`, importado con `./`; datos en `src/data/` (`edeac7f` a `f8738a7`) |
+
