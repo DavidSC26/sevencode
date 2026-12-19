@@ -1,12 +1,13 @@
 :root {
-  --color-bg: #0b0f14;
-  --color-bg-alt: #0e131a;
-  --color-card: #121821;
-  --color-border: #1e2630;
-  --color-border-strong: #3a4654;
-  --color-text: #e6edf3;
-  --color-muted: #a9b4c2;
-  --color-accent: #3ddc97;
+  --color-bg: #f7f9fb;
+  --color-bg-alt: #eef2f6;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-text: #0f172a;
+  --color-muted: #475569;
+  --color-accent: #047857;
+  --color-accent-soft: #e7f6ef;
   --font-title: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
   --space-sm: 12px;
