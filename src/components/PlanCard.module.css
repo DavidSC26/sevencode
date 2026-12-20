@@ -1,0 +1,58 @@
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.featured {
+  border: 2px solid var(--color-accent);
+}
+
+.badge {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.price {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.features {
+  flex: 1;
+  margin: 0 0 var(--space-md);
+  padding-left: 20px;
+  color: var(--color-muted);
+}
+
+.primary,
+.secondary {
+  padding: 14px 20px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-btn);
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-bg);
+}

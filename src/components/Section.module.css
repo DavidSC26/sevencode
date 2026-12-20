@@ -1,0 +1,19 @@
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) 24px;
+  scroll-margin-top: 88px;
+}
+
+.title {
+  margin: 0 0 var(--space-lg);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.2;
+}
+
+.description {
+  max-width: 620px;
+  margin: calc(-1 * var(--space-sm)) 0 var(--space-lg);
+  color: var(--color-muted);
+  font-size: 1.125rem;
+}

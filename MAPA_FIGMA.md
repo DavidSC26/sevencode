@@ -44,10 +44,10 @@ Una fila por componente de React. Lo que se repite en Figma (◇ componente con 
 
 | Pregunta | Respuesta |
 |---|---|
-| Colores, tipografías y espaciados de la marca (variable CSS → valor) | `--color-bg` → `#0b0f14` · `--color-bg-alt` → `#0e131a` · `--color-card` → `#121821` · `--color-border` → `#1e2630` · `--color-border-strong` → `#3a4654` · `--color-text` → `#e6edf3` · `--color-muted` → `#a9b4c2` · `--color-accent` → `#3ddc97` · `--font-title` → `"Space Grotesk", sans-serif` · `--font-body` → `"Inter", sans-serif` · `--space-sm` → `12px` · `--space-md` → `20px` · `--space-lg` → `28px` · `--space-xl` → `88px` · `--radius-btn` → `10px` · `--radius-card` → `16px` |
+| Colores, tipografías y espaciados de la marca (variable CSS → valor) | Tema claro (colección de variables «SevenCode» en Figma, mismos nombres): `--color-bg` → `#f7f9fb` · `--color-bg-alt` → `#eef2f6` · `--color-card` → `#ffffff` · `--color-border` → `#e2e8f0` · `--color-border-strong` → `#cbd5e1` · `--color-text` → `#0f172a` · `--color-muted` → `#475569` · `--color-accent` → `#047857` · `--color-accent-soft` → `#e7f6ef` · `--font-title` → `"Space Grotesk", sans-serif` · `--font-body` → `"Inter", sans-serif` · `--space-sm` → `12px` · `--space-md` → `20px` · `--space-lg` → `28px` · `--space-xl` → `88px` · `--radius-btn` → `10px` · `--radius-card` → `16px` |
 | Qué Auto layout pasa a `flex` y cuál a `grid` | `flex`: `Header`, `CategoryFilter` (con `flex-wrap`), botones de `Hero`, filas de `QuoteSummary`, interior de las tarjetas y `Footer`. `grid`: lista de servicios, planes y pasos, con `repeat(auto-fit, minmax(min(100%, 260px), 1fr))`, y las dos columnas de `Hero` y de contacto, que pasan a una en el teléfono. |
 | Módulo de cada componente y sus clases (por ejemplo `ProductCard.module.css` → `.card`, usado como `className={styles.card}`) | `Header.module.css` → `.header`, `.nav`, `.counter` · `QuoteSummary.module.css` → `.summary`, `.item`, `.actions`, `.empty` · `Footer.module.css` → `.footer` · `ServiceCard.module.css` → `.card`, `.title`, `.button`, `.added` · `CategoryFilter.module.css` → `.filter`, `.chip`, `.active` · `Hero.module.css` → `.hero`, `.actions`, `.code` · `Section.module.css` → `.section`, `.title`, `.description` · `PlanCard.module.css` → `.plan`, `.price`, `.featured` · `ProcessStep.module.css` → `.step`, `.number` · `ContactForm.module.css` → `.form`, `.field`, `.submit` |
-| Contraste del texto principal (DevTools) | Calculado con los colores del diseño: texto `#e6edf3` sobre `#0b0f14` = 16,3:1 · texto secundario `#a9b4c2` sobre tarjeta `#121821` = 8,5:1 · botón `#0b0f14` sobre `#3ddc97` = 10,9:1. [PENDIENTE: confirmar en DevTools] |
+| Contraste del texto principal (DevTools) | Tema claro: texto `#0f172a` sobre `#f7f9fb` = 16,9:1 · texto secundario `#475569` sobre tarjeta `#ffffff` = 7,6:1 · acento `#047857` sobre `#f7f9fb` = 5,2:1 · texto del botón `#f7f9fb` sobre `#047857` = 5,2:1 (todos cumplen AA). [PENDIENTE: confirmar en DevTools] |
 
 ## 5. Revisión con los 8 criterios (al terminar la parte A)
 
@@ -55,11 +55,12 @@ Cada integrante revisa **sus** componentes. «Antes» es lo que tenían (cópien
 
 | # | Criterio | Componente | Antes | Después (commit) |
 |---|---|---|---|---|
-| 1 | Nombres: PascalCase del negocio, no el nombre de la capa (`Frame23`) | | | |
-| 2 | Props: el nombre del dato o un objeto | | | |
-| 3 | Pureza: los datos llegan por props | | | |
-| 4 | Contenedores y listas: `children`; listas con `map` y `key` estable | | | |
-| 5 | Semántica: `header`, `main`, `section`, `article`, `button` | | | |
-| 6 | ARIA e imágenes: `alt`, nombre accesible, `id` con `useId`, botones repetidos con nombre propio, `aria-pressed` | | | |
-| 7 | Estado y efectos: en su dueño, reemplazado y no mutado; lo que se calcula no se guarda; efectos con dependencias y limpieza | | | |
-| 8 | Archivos: un componente por archivo, rutas con `./`, datos en `src/data/`, un `.module.css` por componente | | | |
+| 1 | Nombres: PascalCase del negocio, no el nombre de la capa (`Frame23`) | `Section`, `PlanCard`, `ProcessStep`, `ContactForm` | Capas de Figma `section#planes`, `div.plan`, `div.step`, `form` | Nombres del negocio en PascalCase, uno por archivo (commits `38df8b1`, `d004177`, `2f52971`, `f8738a7`) |
+| 2 | Props: el nombre del dato o un objeto | `PlanCard`, `ProcessStep`, `ContactForm`, `Section` | Textos escritos en cada capa de Figma | Reciben el objeto completo: `plan`, `step`, el array `services`; `Section` recibe `title`, `description` y `id` (`38df8b1`, `d004177`, `2f52971`, `f8738a7`) |
+| 3 | Pureza: los datos llegan por props | `PlanCard`, `ProcessStep` | Precios y pasos escritos a mano en el diseño | Los datos viven en `src/data/plans.js` y `src/data/steps.js` y llegan por props (`edeac7f`) |
+| 4 | Contenedores y listas: `children`; listas con `map` y `key` estable | `Section`, `PlanCard`, `ContactForm` | Cuatro secciones repetidas con el mismo encabezado | `Section` recibe `children`; `plan.features.map` con `key={feature}` y opciones del `select` con `key={item.id}` (`38df8b1`, `d004177`, `f8738a7`) |
+| 5 | Semántica: `header`, `main`, `section`, `article`, `button` | `Section`, `PlanCard`, `ProcessStep`, `ContactForm` | `div.plan`, `div.step` en Figma | `section` con `h2`; `PlanCard` y `ProcessStep` son `article` con `h3`; formulario con `form`, `label` y `button type="submit"` (`38df8b1`, `d004177`, `2f52971`, `f8738a7`) |
+| 6 | ARIA e imágenes: `alt`, nombre accesible, `id` con `useId`, botones repetidos con nombre propio, `aria-pressed` | `Section`, `PlanCard`, `ContactForm` | Tres enlaces con el mismo texto «Elegir plan» | `Section` une `h2` y `section` con `useId` + `aria-labelledby`; cada enlace del plan lleva `aria-label` con su nombre; cada `label` se asocia a su campo con `useId` + `htmlFor`; confirmación con `aria-live="polite"` (`38df8b1`, `d004177`, `f8738a7`) |
+| 7 | Estado y efectos: en su dueño, reemplazado y no mutado; lo que se calcula no se guarda; efectos con dependencias y limpieza | `ContactForm` | Campos sin estado en el diseño | Campos controlados con `useState` dentro de `ContactForm`, que es su dueño; se reemplazan con el setter; sin efectos (`f8738a7`) |
+| 8 | Archivos: un componente por archivo, rutas con `./`, datos en `src/data/`, un `.module.css` por componente | Los cuatro | — | Cada componente con su `.module.css`, importado con `./`; datos en `src/data/` (`edeac7f` a `f8738a7`) |
+
