@@ -29,6 +29,7 @@ function ContactForm({ services }) {
           id={nameId}
           type="text"
           placeholder="Tu nombre"
+          autoComplete="name"
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
@@ -41,6 +42,7 @@ function ContactForm({ services }) {
           id={contactId}
           type="text"
           placeholder="nombre@correo.com"
+          autoComplete="email"
           required
           value={contact}
           onChange={(event) => setContact(event.target.value)}
