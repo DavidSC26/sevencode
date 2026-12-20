@@ -31,16 +31,17 @@
 .button {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-btn);
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: transparent;
+  color: var(--color-text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .added {
-  background: transparent;
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
   color: var(--color-accent);
 }
